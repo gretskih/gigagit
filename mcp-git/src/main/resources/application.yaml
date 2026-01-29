@@ -1,0 +1,37 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: mcp-git
+  ai:
+    mcp:
+      server:
+        enabled: true
+        stdio: false
+        name: sse-mcp-git
+        version: 0.0.1
+        resource-change-notification: true
+        tool-change-notification: true
+        prompt-change-notification: true
+        protocol: STREAMABLE
+        streamable-http:
+          mcp-endpoint: /mcp
+          #keep-alive-interval: 10s
+        type: SYNC
+
+git:
+  strategy:
+    credit_card:
+      code:
+        url: http://localhost:8080
+        login:
+        token:
+      binary:
+        url: http://localhost:8080
+        login:
+        token:
+
+logging:
+  level:
+    io.modelcontextprotocol: INFO
+    org.springframework.ai.mcp: INFO

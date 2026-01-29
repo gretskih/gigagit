@@ -1,0 +1,61 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: spring-ai
+  ai:
+    retry:
+      maxAttempts: 3
+    gigachat:
+      auth:
+        bearer:
+          api-key: ${GIGACHAT_API_KEY}
+        scope: GIGACHAT_API_PERS
+        unsafe-ssl: true
+      #chat:
+      #  options:
+      #    model: GigaChat-2-Max
+      #    temperature: 0.1
+      #    top-p: 0.7
+      #    http-headers:
+      #      x-client-id: ${spring.application.name}
+      #    repetition-penalty: 1.1
+      #    profanity-check: true
+        enabled: false
+    mcp:
+      client:
+        name: spring-ai
+        type: SYNC
+        streamable-http:
+          connections:
+            - name: bitbacket
+              url: http://localhost:8082
+              sseEndpoint: /mcp
+        request-timeout: 120s
+
+gigachat:
+  enabled: true
+  options:
+    git-work-flow:
+      model: GigaChat-2-Pro
+      temperature: 0.3  #Степень случайности/креативности ответов от 0 до 2
+      top-p: 0.9        #Ограничение словарного запаса и вероятности выбора следующего слова от 0 до 1
+      repetition-penalty: 0.8 #Понижение вероятности повторения слов от 1 до 2
+      profanity-check: true #Проверка на нецензурную лексику
+      http-headers:
+        x-client-id: ${spring.application.name}-git-work-flow
+    generic:
+      model: GigaChat-2-Pro
+      temperature: 0.9
+      top-p: 0.7
+      repetition-penalty: 1.5
+      profanity-check: true
+      http-headers:
+        x-client-id: ${spring.application.name}-generic
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG
+    chat.giga.springai: INFO
+
+GIGACHAT_API_KEY:
